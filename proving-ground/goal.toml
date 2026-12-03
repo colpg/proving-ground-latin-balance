@@ -1,0 +1,11 @@
+title = "Latin squares spread as evenly as can be: the orders 58 and up, and every order that leaves 1 when divided by 3"
+licence = "Apache-2.0"
+statements = "Latin.Statements"
+# Each question stands alone: no problem needs another's proof.
+roots = ["order_4", "order_7", "order_13", "order_25", "order_52", "order_55", "bound", "circulant", "order_58", "order_61", "order_64", "order_67", "order_70", "every_order"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Latin"]
+# Where a result that was not known before is reported: the page that lists the question as open.
+report_to = [
+  { kind = "registry", address = "https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3" },
+]

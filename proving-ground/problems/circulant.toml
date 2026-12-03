@@ -1,0 +1,14 @@
+id = "circulant"
+kind = "prove"
+theorem = "Latin.circulant"
+statement = "Latin.circulant.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Known mathematics: Proposition 5 of the paper, for this goal's definitions. `nearPerfect n s` says that n leaves 1 when divided by 3, that s holds each of 0 … n - 1 once, and that each of its n - 1 turns is at distance a or a + 2 from it, where a = (n(n + 1) - 2)/3; `spun n s` is the table whose rows are s turned by 0, 1, …, n - 1 places. With this proved, an order is settled by a list of n numbers and a check of about n² steps, and the question for every order becomes a question about permutations. `Latin/Defs.lean` has the definitions, in plain Lean with no library. A square is given by its table of positions: entry s of row r is the column in which symbol s stands in row r. `isLatin n t` says that the table has n rows and that every row and every column holds each of 0 … n - 1 once; `imb n t` adds up |3·d - n(n + 1)| over all pairs of rows, where d is the sum of the differences, entry by entry, of the two rows, so it is three times the imbalance; and `Attains n` says that some table t has `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`, which is imbalance 4n(n - 1)/9. The statement is the maintainer's own wording of the paper's and nobody else has read it yet. If it is false as stated, or does not say what the paper says, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "Xia, Gomes, Selman and Szeider, arXiv:2603.08322 v2 (2026-08-13), Definition 4 and Proposition 5"
+address = "https://arxiv.org/abs/2603.08322"
+in_words = "A near-perfect permutation of order n gives a Latin square of order n that reaches the bound: the table whose rows are the permutation turned by 0, 1, …, n - 1 places."

@@ -1,0 +1,14 @@
+id = "order_4"
+kind = "prove"
+theorem = "Latin.order_4"
+statement = "Latin.order_4.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "A known result: the paper's Theorem 6 and Table 1 give a square for every order from 4 to 52 that leaves 1 when divided by 3. The paper prints no square, so the table is yours to find; at this order a search by hand or a few lines of code will do. `Latin/Defs.lean` has the definitions, in plain Lean with no library. A square is given by its table of positions: entry s of row r is the column in which symbol s stands in row r. `isLatin n t` says that the table has n rows and that every row and every column holds each of 0 … n - 1 once; `imb n t` adds up |3·d - n(n + 1)| over all pairs of rows, where d is the sum of the differences, entry by entry, of the two rows, so it is three times the imbalance; and `Attains n` says that some table t has `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`, which is imbalance 4n(n - 1)/9. A proof gives a table. One way to one is a near-perfect permutation (the README says what that is); `tools/make_answer.py` writes the whole answer from either. Keep helper declarations private or in a namespace of your own. `native_decide` is not accepted: it adds an axiom the goal does not permit. The statement is the maintainer's own wording of the paper's and nobody else has read it yet. If it is false as stated, or does not say what the paper says, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "Xia, Gomes, Selman and Szeider, arXiv:2603.08322 v2 (2026-08-13), Theorem 6 and Table 1: order 4, imbalance 16/3"
+address = "https://arxiv.org/abs/2603.08322"
+in_words = "Some Latin square of order 4 has imbalance exactly 16/3, the proved lower bound."

@@ -1,0 +1,15 @@
+id = "every_order"
+kind = "settle"
+theorem = "Latin.every_order"
+statement = "Latin.every_order.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Open: the paper calls its bound tight and shows that for the orders 4 to 52; the question for every order is as Left to Solve lists it, as open (read 2026-12-03). No computation settles it; it needs a construction that works for every such order, or a reason why some order has none. One road is a family of near-perfect permutations (problem `circulant`); the paper reports that its algebraic attempts at perfect permutations failed and that its squares came from search. A refutation names an order and shows that no Latin square of it reaches the bound. The orders 1 and 4 to 55 are not the difficulty. `Latin/Defs.lean` has the definitions, in plain Lean with no library. A square is given by its table of positions: entry s of row r is the column in which symbol s stands in row r. `isLatin n t` says that the table has n rows and that every row and every column holds each of 0 … n - 1 once; `imb n t` adds up |3·d - n(n + 1)| over all pairs of rows, where d is the sum of the differences, entry by entry, of the two rows, so it is three times the imbalance; and `Attains n` says that some table t has `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`, which is imbalance 4n(n - 1)/9. The statement is the maintainer's own wording of the paper's and nobody else has read it yet. If it is false as stated, or does not say what the paper says, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "Xia, Gomes, Selman and Szeider, arXiv:2603.08322 v2 (2026-08-13) (the question it leaves); Left to Solve, aist-latin-square-imbalance-1-mod-3"
+address = "https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3"
+open_checked = 2026-12-03
+in_words = "For every order that leaves 1 when divided by 3, some Latin square of that order has imbalance exactly 4n(n - 1)/9, the proved lower bound."

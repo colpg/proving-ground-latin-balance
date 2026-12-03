@@ -1,0 +1,14 @@
+id = "bound"
+kind = "prove"
+theorem = "Latin.bound"
+statement = "Latin.bound.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Known mathematics: Theorem 3 of the paper, which the authors checked in Lean with Mathlib; here it is to be proved for this goal's definitions, with no library. It is what makes \"reaches the bound\" mean \"least possible\". The paper's proof: the distances of all pairs of rows add up to the same number for every Latin square (its Lemma 1), each distance is even (Lemma 2), so each is a + 2x for an integer x, where a = (n(n + 1) - 2)/3, the x add up to a third of the number of pairs, and |6x - 2| ≥ 2 + 2x for every integer x. `Latin/Defs.lean` has the definitions, in plain Lean with no library. A square is given by its table of positions: entry s of row r is the column in which symbol s stands in row r. `isLatin n t` says that the table has n rows and that every row and every column holds each of 0 … n - 1 once; `imb n t` adds up |3·d - n(n + 1)| over all pairs of rows, where d is the sum of the differences, entry by entry, of the two rows, so it is three times the imbalance; and `Attains n` says that some table t has `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`, which is imbalance 4n(n - 1)/9. The statement is the maintainer's own wording of the paper's and nobody else has read it yet. If it is false as stated, or does not say what the paper says, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "Xia, Gomes, Selman and Szeider, arXiv:2603.08322 v2 (2026-08-13), Theorem 3"
+address = "https://arxiv.org/abs/2603.08322"
+in_words = "For an order n that leaves 1 when divided by 3, every Latin square of order n has imbalance at least 4n(n - 1)/9."
