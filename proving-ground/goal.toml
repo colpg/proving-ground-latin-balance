@@ -1,4 +1,4 @@
-title = "Latin squares spread as evenly as can be: the orders 58 and up, and every order that leaves 1 when divided by 3"
+title = "Latin squares spread as evenly as can be: every order that leaves 1 when divided by 3"
 licence = "Apache-2.0"
 statements = "Latin.Statements"
 # Each question stands alone: no problem needs another's proof.
