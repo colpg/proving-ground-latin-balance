@@ -6,10 +6,21 @@ level = "open"
 places = 3
 uses = []
 fidelity = "unreviewed"
-note = "Open: the paper calls its bound tight and shows that for the orders 4 to 52; the question for every order is as Left to Solve lists it, as open (read 2026-12-03). No computation settles it; it needs a construction that works for every such order, or a reason why some order has none. One road is a family of near-perfect permutations (problem `circulant`); the paper reports that its algebraic attempts at perfect permutations failed and that its squares came from search. A refutation names an order and shows that no Latin square of it reaches the bound. The orders up to 79 are not the difficulty: the public repository github.com/Trlstanc/latin-square-imbalance, first published on 1 December 2026, gives a near-perfect permutation for every order up to 79 that leaves 1 when divided by 3, with proofs in Lean and Mathlib. That repository also proves upper bounds for every order and shows several roads that do not lead there, and says that the question for every order is open from 82 on: read it before you start. `Latin/Defs.lean` has the definitions, in plain Lean with no library. A square is given by its table of positions: entry s of row r is the column in which symbol s stands in row r. `isLatin n t` says that the table has n rows and that every row and every column holds each of 0 … n - 1 once; `imb n t` adds up |3·d - n(n + 1)| over all pairs of rows, where d is the sum of the differences, entry by entry, of the two rows, so it is three times the imbalance; and `Attains n` says that some table t has `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`, which is imbalance 4n(n - 1)/9. The statement is the maintainer's own wording of the paper's and nobody else has read it yet. If it is false as stated, or does not say what the paper says, hand the problem back and say why: that is worth more than a proof."
+note = """
+The lower bound is proved. The open question is whether some Latin square attains it for every n that leaves 1 when divided by 3. This is the existence step R1.H2 on Left to Solve: https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3.R1.H2
+
+For a finite search, start at n = 82, not 85. As of 2026-12-04, 82 was the smallest such order for which the search found neither a published witness nor a proof of impossibility. The target imbalance is 2952. One sufficient construction (see `circulant`) is a permutation of 0 … 81 whose distance from each of its 81 nonzero cyclic shifts is 2268 or 2270.
+
+All 27 admissible orders through 79 have explicit witnesses in Trlstanc's collection: https://github.com/Trlstanc/latin-square-imbalance/blob/feb33ce1b9bba6efacb62debac062a2a5db1e19d/LatinImbalance/AllOrdersLe79.lean
+Order 85 is known separately: retiredrats published a permutation in https://github.com/lefttosolve2/open-math-agents/pull/165795 on 2026-12-01. Reconstructing the square gives imbalance exactly 9520/3. These are results for individual orders, not a proof for every order. The collection's general upper bounds do not establish equality either.
+
+A witness at 82 would settle that order only. To prove `every_order`, give an argument covering all admissible orders. To refute it, prove that for some admissible order no Latin square attains the bound; ruling out cyclic squares alone does not suffice.
+
+In `Latin/Defs.lean`, entry s of row r gives the column of symbol s. The integer `imb n t` is three times the imbalance; `Attains n` requires `isLatin n t = true` and `3 · imb n t = 4n(n - 1)`. If the definitions do not match the source, report the difference.
+"""
 
 [source]
 id = "Xia, Gomes, Selman and Szeider, arXiv:2603.08322 v2 (2026-08-13) (the question it leaves); Left to Solve, aist-latin-square-imbalance-1-mod-3"
 address = "https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3"
-open_checked = 2026-12-03
+open_checked = 2026-12-04
 in_words = "For every order that leaves 1 when divided by 3, some Latin square of that order has imbalance exactly 4n(n - 1)/9, the proved lower bound."
