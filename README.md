@@ -27,11 +27,16 @@ simulated annealing; the paper prints none of them). It gives no square for a la
 The paper calls its bound tight and shows that for those orders; the question for every order is as
 [Left to Solve](https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3) lists it, as an open problem, from the AI Science Tracker of Marcello Pichini.
 
-## What is open, as read on 2026-12-03
+## What is open, as checked on 2026-12-04
 
-- **Every order at once** (`every_order`). No search settles this. It needs a construction, or a reason why some
-  order has none.
-- **How hard is the search for one order?** The paper reports 32 seconds for order 52 and up to 139 seconds for smaller orders, on its machine (an i7-1260P). The maintainer's own plain annealing over permutations, written from the definition, found order 43 in 10 seconds and order 52 in 68 seconds on one of four starts (the other three found nothing in 150 seconds each), and found nothing for order 55 in six starts of 255 seconds each. So the orders here look within reach of a better search and are not a matter of seconds.
+- **Every order at once** (`every_order`) is the [existence step R1.H2 on Left to Solve](https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3.R1.H2).
+  No proof or refutation was found. A proof must cover every admissible order; a refutation must rule out **all** Latin squares at one such order.
+- **For a finite search, start at 82, not 85.** The [27 published witnesses through 79](https://github.com/Trlstanc/latin-square-imbalance/blob/feb33ce1b9bba6efacb62debac062a2a5db1e19d/LatinImbalance/AllOrdersLe79.lean)
+  all reach the bound. So does the [order-85 witness published by retiredrats on 1 December](https://github.com/lefttosolve2/open-math-agents/pull/165795):
+  an independent count of the 3,570 row pairs from [the permutation](https://github.com/retiredrats/open-math-agents/blob/5d3c2d4f3a3bced8fbb4e105d9babd17a152d36e/reductions/aist-latin-square-imbalance-1-mod-3.R1.H2.R4.lean#L1185-L1192) gives imbalance 9520/3.
+  Order 82 was the first gap in this search.
+  An order-82 square with imbalance **2952** would fill that gap. It would not settle `every_order`.
+- **What a failed search tells you.** On one of four starts the maintainer's annealing search found an order-52 permutation in 68 seconds; six starts of 255 seconds found none at order 55. An order-55 witness nevertheless exists. Failure to find a cyclic construction does not rule out other permutations or other Latin squares.
 
 ## A correction: the orders 55 to 70 are known, and this page said that five of them were open
 
